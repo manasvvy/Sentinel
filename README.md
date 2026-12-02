@@ -1,130 +1,63 @@
 # Sentinel
 
-Status: Active flagship project
+Sentinel is an active project exploring a governance layer between people and large language models. Its focus is making uncertainty visible, recording system behavior for review, and reducing the risk that fluent but unreliable answers are accepted without question.
 
-Sentinel is a backend-focused AI system built to solve a single problem: people trust AI systems more than they should, and they don’t know when to slow down.
+## Goals and principles
 
-As AI tools become faster and more convincing, users start treating them like Google or an authority instead of something to think with. This leads to confident-wrong answers being accepted, poor decisions, and no real accountability when things go wrong.
+- Make confidence and uncertainty visible instead of presenting every answer as equally reliable
+- Treat overconfidence as a failure mode and allow the system to say when it does not know
+- Support user corrections and use them as signals for evaluation and calibration
+- Keep memory opt-in and privacy-conscious
+- Put safety and governance logic in the backend, separate from the user interface
+- Make important decisions auditable
 
-Sentinel sits between users and large language models and adds the parts most systems skip: confidence transparency, memory with consent, monitoring, and governance.
+Sentinel is not intended to make AI seem authoritative or to replace human judgment. Its goal is to make AI systems harder to misuse.
 
-This project focuses on internal AI adoption and real system behavior. It is not a demo and not a chatbot wrapper.
+## High-level architecture
 
----
+```text
+User interface
+    ↓
+Backend API
+    ↓
+Confidence, safety, and governance logic
+    ↓
+State and consent-based memory
+    ↓
+Logs and monitoring
+    ↓
+External LLM provider
+```
 
-## Why Sentinel
-
-Most AI tools optimize for fluency and speed.
-
-Very few help users understand when an answer is reliable, when it is a guess, or when it should be questioned.
-
-Sentinel exists to monitor how AI is used over time and catch failure early. Not just bad outputs, but overconfidence, misuse, drift, and unsafe patterns.
-
-The goal is not to make AI smarter.
-The goal is to make AI harder to misuse.
-
----
-
-## What this system does
-
-Sentinel is conversational, but it does not teach, coach, or lecture.
-
-It behaves like a smart friend. Learning and understanding happen naturally inside conversation, without syllabus or pressure.
-
-Every response communicates whether the system is confident or guessing. That confidence can change within a single answer when needed.
-
-Users can correct the system, and those corrections matter. Sentinel learns at the topic level and adjusts future confidence instead of blindly overwriting content.
-
-Memory exists, but only with explicit consent. The system never stores personal or emotional information and never pretends to remember things it shouldn’t.
-
-Safety and governance live in the backend, not in user behavior.
-
----
-
-## Core design decisions
-
-Sentinel is not optimized for speed or smoothness.
-
-It is optimized for judgment.
-
-Key differences:
-
-* Confidence vs guessing is visible
-* Uncertainty is explicit
-* Overconfidence is penalized harder than saying “I don’t know”
-* Memory is opt-in and privacy-safe
-* Safety logic is separate from UX
-* All decisions are logged and auditable
-
----
-
-## High-level system overview
-
-User
-→ Frontend (UI only)
-→ Backend API
-→ Confidence and safety logic
-→ Memory and state
-→ Logs and monitoring
-→ External LLM API
-
-The model does not live in Sentinel. Sentinel owns responsibility.
-All trust, safety, and governance decisions live in the backend.
-
-A full system design and architecture breakdown is documented separately.
-
----
-
-## Metrics
-
-Sentinel measures behavior, not just outputs.
-
-Primary signal:
-
-* Increase in meaningful user corrections over time
-
-Supporting signals:
-
-* Reduction in confident-wrong responses
-* Better confidence calibration by topic
-* Safer usage patterns
-* Less blind acceptance of AI answers
-
----
+The model is external; Sentinel is responsible for the application behavior around it.
 
 ## Project status
 
-This is an active flagship project.
+The repository is under active, iterative development. Current work centers on system design, backend architecture, confidence logic, and monitoring/evaluation strategy. It is scoped as a learning and demonstration project, not a production-scale service.
 
-Current focus:
+## Getting started
 
-* System design
-* Backend architecture
-* Confidence logic
-* Monitoring and evaluation strategy
+See [`GETTING_STARTED.md`](GETTING_STARTED.md) for local and Docker setup instructions, and [`SETUP.md`](SETUP.md) / [`INSTALL.md`](INSTALL.md) for additional setup notes. The documented local workflow runs the backend and frontend separately:
 
-Implementation is iterative and scoped for learning and demonstration, not production scale.
+```bash
+python run.py
+```
 
----
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-## Final note
+Configuration uses environment files. Follow the setup guide for required values, and never commit API keys or other secrets.
 
-Sentinel is intentionally simple.
+## Documentation
 
-Simple systems are easier to reason about, safer to deploy, and harder to misuse.
+- [`GETTING_STARTED.md`](GETTING_STARTED.md) — setup and local verification
+- [`INSTALL.md`](INSTALL.md) — installation notes
+- [`SETUP.md`](SETUP.md) — configuration guidance
+- [`FRONTEND_IMPLEMENTATION.md`](FRONTEND_IMPLEMENTATION.md) — frontend implementation notes
 
-This project is about building AI systems that survive real use, not just good demos.
+## License
 
----
-
-## Execution log
-
-* Defined system scope and responsibility boundaries
-
-* Finalized backend-first architecture
-
-* Locked confidence and governance as core primitives
-
-* Documented system design before implementation
-
-* Set up repo structure for iterative development
+No license is specified. Contact the repository owner before reuse or redistribution.
