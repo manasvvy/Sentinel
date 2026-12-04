@@ -5,11 +5,6 @@ import { useChatStore, Message } from '@/store/chat';
 import apiClient from '@/config/api';
 import { API_ENDPOINTS } from '@/config/constants';
 
-interface CorrectInfo {
-  messageId: string;
-  feedbackText?: string;
-}
-
 export const useChat = () => {
   const store = useChatStore();
 
@@ -69,9 +64,13 @@ export const useChat = () => {
 
         store.setLoading(false);
       } catch (error) {
-        store.setLoading(false);
         const errorMessage =
           error instanceof Error ? error.message : 'Failed to send message';
+        store.updateLastMessage({
+          content: `Request failed: ${errorMessage}`,
+          isStreaming: false,
+        });
+        store.setLoading(false);
         store.setError(errorMessage);
         console.error('Chat error:', error);
       }

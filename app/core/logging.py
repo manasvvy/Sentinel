@@ -11,7 +11,7 @@ class AuditLogger:
     """
     
     def __init__(self, log_file: str = None):
-        self.log_file = log_file or os.getenv("LOG_FILE", "audit.log")
+        self.log_file = log_file if log_file is not None else os.getenv("LOG_FILE", "audit.log")
     
     def log_interaction(self, session_id: str, interaction: Dict[str, Any]) -> None:
         """Log an LLM interaction with all metadata."""
@@ -56,10 +56,14 @@ class AuditLogger:
         self._write_log(entry)
     
     def _write_log(self, entry: Dict[str, Any]) -> None:
-        """Write entry to log file."""
+        """Write entry to log file or stdout when LOG_FILE is empty."""
+        serialized = json.dumps(entry)
+        if not self.log_file:
+            print(serialized)
+            return
         try:
-            with open(self.log_file, "a") as f:
-                f.write(json.dumps(entry) + "\n")
+            with open(self.log_file, "a", encoding="utf-8") as f:
+                f.write(serialized + "\n")
         except IOError as e:
             print(f"Failed to write to log file: {e}")
 

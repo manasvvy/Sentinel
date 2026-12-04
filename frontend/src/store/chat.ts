@@ -33,7 +33,7 @@ const generateSessionId = () => {
 export const useChatStore = create<ChatStore>()(
   devtools(
     persist(
-      (set, get) => ({
+      (set) => ({
         sessionId: '',
         messages: [],
         isLoading: false,
